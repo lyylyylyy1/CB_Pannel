@@ -338,9 +338,9 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
     <!-- 市场分域已并入上方「多维市场数据」卡：总览 KPI 在卡 body 首行，5 张分组表作为页签拼在外发数据页签之后 -->
     <section class="card" id="daily-charts">
       <div class="card-head"><div><h3>行情图表</h3></div><span class="freq-tag">日度<small>每个交易日</small></span><span class="filetag" id="charts-tag"></span></div>
-      <div class="card-body"><a class="gallery-link" href="valuation-charts.html">查看完整图集 ↗</a>
-        <iframe title="估值数据库图表" src="valuation-charts.html" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></div>
       <div class="card-body" id="charts-box"></div>
+      <details class="card-body"><summary>按指标选择图表</summary><a class="gallery-link" href="valuation-charts.html">查看完整图集 ↗</a>
+        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261127202611291051" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
     </section>
     <!-- 修正溢价率明细已并入上方「多维市场数据」卡：页签拼在外发 + 分域之后 -->
     <section class="card" id="daily-yh">
@@ -352,8 +352,6 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
     <p class="part-intro">17 个经典可转债基础策略（低溢价 / 低价 / 双低 / 偏股·平衡·偏债 / 动量 / 高YTM / 定价偏离 / 隐波差 / 评级等权）：分位门槛按当日全域券确定，可买过滤后等权持有，每 20 个交易日调仓、单边 10bp 成本。各卡按「周报 → 回测汇总 + 截面快照」排列。</p>
     <section class="card" id="jc-weekly">
       <div class="card-head"><div><h3>基础策略周报</h3><p class="note">18 组合周 / 月 / 季 / 年收益与 2018 年以来年化（基准：集思录转债等权 + 中证转债）+ 最新截面入选券</p></div><span class="freq-tag">周度<small>每周一</small></span><span class="filetag" id="jc-weekly-tag"></span><span class="filetag" id="jc-snap-tag"></span></div>
-          <div id="ccb-stamp"></div>
-    <div id="quality-notices" role="status" hidden></div>
       <div class="card-body" id="jc-weekly-box"></div>
     </section>
     <section class="card" id="jc-bt">
@@ -423,7 +421,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 
 </main>
 <div id="tip"></div>
-<script src="data.js?v=20261127202611291038"></script>
+<script src="data.js?v=20261127202611291051"></script>
 <script>
 /* 数据块已拆到同目录 data.js（var D 挂 window），本 script 直接用 D */
 const M={red:'#d12920',navy:'#315b7d',orange:'#e97132',gold:'#c9821b',blue:'#5592dc',green:'#2f7d6d'};
@@ -434,7 +432,7 @@ const cls=v=>v==null?'':(+v>=0?'num-up':'num-dn');
 const dstr=ms=>new Date(ms).toLocaleDateString('zh',{month:'2-digit',day:'2-digit'});
 const dstrF=ms=>new Date(ms).toLocaleDateString('zh');
 document.getElementById('genmeta').textContent='周度 '+D.meta.周度截止+' · 日度 '+D.meta.日度截止+' · 数据更新至 '+D.meta.数据截止+' · 生成于 '+D.meta.生成时间;
-document.getElementById('ccb-stamp').innerHTML=ccbStaleWarn();
+
 const notices=(D.meta.数据提示||[]).filter(msg=>!(D.meta.ccb_stale && /定价偏离度组合.*CCB/.test(msg)));
 function showNotices(host){
   if(!notices.length)return;
@@ -443,7 +441,7 @@ function showNotices(host){
   notices.forEach(msg=>{const li=document.createElement('li');li.textContent=msg;list.appendChild(li);});
   host.className='signote';host.style.borderLeft='3px solid var(--orange)';host.appendChild(list);host.hidden=false;
 }
-showNotices(document.getElementById('quality-notices'));
+
 
 /* ---------- 顶部横幅 · 本周多空信号 ---------- */
 (function(){
@@ -1017,7 +1015,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
   document.getElementById('waifa-tag').textContent=w.name||'未找到';
   const box=document.getElementById('waifa-box');
   const load=(file,key)=>new Promise((ok,fail)=>{
-    const script=document.createElement('script');script.src=file+'?v=20261127202611291038';
+    const script=document.createElement('script');script.src=file+'?v=20261127202611291051';
     script.onload=()=>ok(window[key]);script.onerror=fail;document.body.append(script);
   });
   function platform(name,data){
@@ -1047,7 +1045,6 @@ function _lazyLoad(boxId,extFile,varName,onData){
   const c=D.daily_charts||{};
   document.getElementById('charts-tag').textContent=c.date?('数据日期 '+c.date):'未找到';
   const el=document.getElementById('charts-box');
-  const frame=document.querySelector('iframe[title="估值数据库图表"]');
   function grid(charts){
     el.innerHTML='<div class="figgrid"></div>';
     const grid=el.firstChild;
@@ -1063,10 +1060,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
     });
     document.getElementById('charts-tag').textContent='各图截止日见图题下方';
   }
-  window.addEventListener('message',e=>{
-    if(e.source===frame.contentWindow && e.origin===location.origin && e.data?.type==='valuation-catalog')grid(e.data.charts);
-  });
-  frame.addEventListener('load',()=>frame.contentWindow.postMessage('valuation-catalog?',location.protocol==='file:'?'*':location.origin));
+  grid(D.chart_catalogue||[]);
 })();
 (function(){
   const y=D.daily_yh||{};
@@ -1348,8 +1342,8 @@ function renderSpBody(){
 (function(){
   const J=D.jichu||{};
   const weekly=J.weekly||{};
-  document.getElementById('jc-weekly-tag').textContent=weekly.name||'未找到';
-  if(J.snap_date)document.getElementById('jc-snap-tag').textContent='截面日 '+J.snap_date;
+  document.getElementById('jc-weekly-tag').textContent='';
+
   const el=document.getElementById('jc-weekly-box');
   const panels=[];
   const t=J.track;
@@ -1397,6 +1391,9 @@ function renderSpBody(){
     }});
   }
 
+  if(notices.length||D.meta.ccb_stale)panels.push({name:'数据提示',render:b=>{
+    b.innerHTML=ccbStaleWarn();const tip=document.createElement('div');tip.id='quality-notices';b.append(tip);showNotices(tip);
+  }});
   if(!panels.length){el.innerHTML='<div class="miss">未找到策略周报</div>';return;}
   cardTabs(el,panels);
 })();
@@ -1499,7 +1496,7 @@ function _mktSegSheets(){
   var hs=D.hotspot, host=document.getElementById('hotspot-box');
   if(!hs||!host)return;
   var sec=hs['板块']||{};
-  var stamp=(hs['抓取时间']||'').slice(0,10);
+  var stamp=hs['抓取时间']||'';
   var errs=Object.keys(hs['错误']||{});
   var tip=document.createElement('p');
   tip.className='g-sub-note';
@@ -1509,7 +1506,10 @@ function _mktSegSheets(){
 
   function kpiPanel(name,rows){return {name:name,render:function(b){cardKpi(b,rows);}};}
   function tblPanel(name,t){
-    return (t&&t.rows&&t.rows.length)?{name:name,render:function(b){cardTable(b,t,name);}}:null;
+    return (t&&t.rows&&t.rows.length)?{name:name,render:function(b){
+      const dateKey={'北向十大成交股':'北向十大','龙虎榜净买TOP8':'龙虎榜'}[name];
+      const sourceDate=hs['来源日期']?.[dateKey];
+      const tag=document.createElement('small');tag.textContent=sourceDate?'来源交易日 '+sourceDate:'快照采集 '+stamp+'（来源未单列交易日）';b.append(tag);cardTable(b,t,name);}}:null;
   }
   function addCard(title,note,panels){
     panels=(panels||[]).filter(Boolean);
@@ -1553,7 +1553,7 @@ function _mktSegSheets(){
   var pH10=tblPanel('北向十大成交股',tblOf(sec['北向十大成交股'],[
       ['股票',function(r){return r['股票']||r['名称'];}],
       ['成交额(亿)',function(r){return num(r['成交额亿']==null?r['成交额(亿)']:r['成交额亿']);}],
-      ['涨跌幅%',function(r){return num(r['涨跌幅%']==null?r['涨跌幅']:r['涨跌幅%']);}]
+      ['涨跌额（元）',function(r){return num(r['涨跌额']??r['涨跌幅%']);}]
   ]));
   var pLhb=tblPanel('龙虎榜净买TOP8',tblOf(sec['龙虎榜净买TOP'],[
       ['股票',function(r){return r['股票']||r['名称'];}],
@@ -1582,7 +1582,7 @@ function _mktSegSheets(){
                 cbPanel('转债领跌TOP5','转债领跌TOP5')].filter(Boolean);
   if(ovRows||cbPanels.length){
     var b3=mkCard(host,'权益热点 · 转债涨跌表现',
-      '当日有成交转债的涨跌分布；概览直接展示，领涨/领跌在页签里切换。','日度');
+      '新浪转债快照，按现价大于零筛选。采集时间 '+stamp+'。','日度');
     if(b3){if(ovRows)cardKpi(b3,ovRows);if(cbPanels.length)cardTabs(b3,cbPanels);}
   }
 })();
@@ -1872,8 +1872,9 @@ window.renderNav();
 function sectionDates(){
   const J=D.jichu||{},M=D.meta||{},files=D.clause?.来源文件||[];
   const dateFrom=s=>(String(s||'').match(/20\d{2}[-年]?\d{2}[-月]?\d{2}/g)||[]).at(-1);
+  const formatDay=x=>String(x||'待核').replace(/^(20\d{2})(\d{2})(\d{2})$/,'$1-$2-$3');
   const audit=Object.fromEntries(D.ccb_audit?.rows||[]);
-  const dates={'jc-weekly-box':'周报期末 '+(dateFrom(J.weekly?.name)||'待核')+' · 选券 '+(J.snap_date||'待核'),
+  const dates={'jc-weekly-box':'周报收益区间 '+((J.weekly?.name||'').match(/20\d{6}/g)||[]).map(formatDay).join(' 至 ')+' · 入选券名单日期 '+formatDay(J.snap_date),
     vote:D.vote?.最新投票周末,daily:D.daily?.最新交易日,ccb:audit['CCB理论价数据终点'],
     factors:D.vote?.最近观察周末,'yh-box':document.getElementById('yh-tag').textContent,
     'waifa-box':dateFrom(D.daily_waifa?.name),'jc-bt-box':J.overall?.asof};
@@ -1881,7 +1882,7 @@ function sectionDates(){
     const head=section.querySelector('.card-head');if(!head)continue;
     const id=Object.keys(dates).find(k=>section.querySelector('#'+k));
     const tag=Array.from(head.querySelectorAll('.filetag')).map(n=>dateFrom(n.textContent)).filter(Boolean).pop();
-    const info=document.createElement('small');info.className='note';info.textContent=id&&dates[id]?'数据日期 '+dates[id]:tag?'来源日期 '+tag:'截止日期见来源，未单列';
+    const info=document.createElement('small');info.className='note';info.textContent=id&&dates[id]?(id==='jc-weekly-box'?'':'数据日期 ')+dates[id]:tag?'来源日期 '+tag:'截止日期见来源，未单列';
     if(section.id!=='daily-charts')head.append(info);
   }
 }
