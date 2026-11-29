@@ -289,7 +289,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 #quality-notices.signote{display:block;box-sizing:border-box;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.65;padding:9px 13px;margin:6px 14px}
 #quality-notices[hidden]{display:none}#quality-notices ul{padding-left:1.4em;margin:4px 0;font-size:12px;line-height:1.6}
 .cell-note{position:fixed;z-index:9999;box-sizing:border-box;width:max-content;max-width:min(350px,92vw);padding:8px 11px;font:12px/1.55 system-ui;color:#304553;background:#fff;border:1px solid #c9d5db;border-radius:7px;box-shadow:0 3px 16px #18334224;pointer-events:none;overflow-wrap:anywhere;white-space:pre-line}
-.gallery-link{display:inline-block;font-size:12px;color:var(--navy);text-decoration:none;border:1px solid var(--border);border-radius:5px;padding:4px 10px}
+.market-chart-card{min-width:0;padding:12px;border:1px solid #c6cfd7;border-radius:6px;background:#fff}.market-chart-card h4{margin:0 0 4px}.gallery-link{display:inline-block;font-size:12px;color:var(--navy);text-decoration:none;border:1px solid var(--border);border-radius:5px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -423,7 +423,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 
 </main>
 <div id="tip"></div>
-<script src="data.js?v=20261127202611291028"></script>
+<script src="data.js?v=20261127202611291038"></script>
 <script>
 /* 数据块已拆到同目录 data.js（var D 挂 window），本 script 直接用 D */
 const M={red:'#d12920',navy:'#315b7d',orange:'#e97132',gold:'#c9821b',blue:'#5592dc',green:'#2f7d6d'};
@@ -1017,7 +1017,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
   document.getElementById('waifa-tag').textContent=w.name||'未找到';
   const box=document.getElementById('waifa-box');
   const load=(file,key)=>new Promise((ok,fail)=>{
-    const script=document.createElement('script');script.src=file+'?v=20261127202611291028';
+    const script=document.createElement('script');script.src=file+'?v=20261127202611291038';
     script.onload=()=>ok(window[key]);script.onerror=fail;document.body.append(script);
   });
   function platform(name,data){
@@ -1053,11 +1053,11 @@ function _lazyLoad(boxId,extFile,varName,onData){
     const grid=el.firstChild;
     charts.forEach((c,i)=>{
       const title=c.sheet+' · '+c.series.map(s=>s.name).join(' / ');
-      const card=document.createElement('section');grid.append(card);
+      const card=document.createElement('section');card.className='market-chart-card';grid.append(card);
       const heading=document.createElement('h4');heading.textContent=title;card.append(heading);
       const stamp=document.createElement('small');stamp.textContent='数据截至 '+c.dates.at(-1);card.append(stamp);
       const host=document.createElement('div');host.className='chart-host';host.style.height='245px';card.append(host);
-      const series=c.series.map((s,k)=>({name:s.name+(s.unit?'（'+s.unit+'）':''),color:PALETTE[k%6],pts:c.dates.map((d,j)=>[Date.parse(d),s.values[j]])}));
+      const series=c.series.map((s,k)=>({name:s.name+(c.series.some(v=>v.bar)?(s.bar?' · 右轴':' · 左轴'):''),bar:!!s.bar,color:PALETTE[k%6],pts:c.dates.map((d,j)=>[Date.parse(d),s.values[j]])}));
       heading.append(chartDlBtn({series},title));
       lineChart(host,series,{area:false});
     });
