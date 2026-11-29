@@ -340,7 +340,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
       <div class="card-head"><div><h3>行情图表</h3></div><span class="freq-tag">日度<small>每个交易日</small></span><span class="filetag" id="charts-tag"></span></div>
       <div class="card-body" id="charts-box"></div>
       <details class="card-body"><summary>按指标选择图表</summary><a class="gallery-link" href="valuation-charts.html">查看完整图集 ↗</a>
-        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261127202611291051" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
+        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261127202611291054" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
     </section>
     <!-- 修正溢价率明细已并入上方「多维市场数据」卡：页签拼在外发 + 分域之后 -->
     <section class="card" id="daily-yh">
@@ -351,7 +351,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
     <div class="part-banner" id="part5"><span class="no">02</span><h2>基础策略</h2><span class="en">BASIC STRATEGIES · 17 CLASSICS</span></div>
     <p class="part-intro">17 个经典可转债基础策略（低溢价 / 低价 / 双低 / 偏股·平衡·偏债 / 动量 / 高YTM / 定价偏离 / 隐波差 / 评级等权）：分位门槛按当日全域券确定，可买过滤后等权持有，每 20 个交易日调仓、单边 10bp 成本。各卡按「周报 → 回测汇总 + 截面快照」排列。</p>
     <section class="card" id="jc-weekly">
-      <div class="card-head"><div><h3>基础策略周报</h3><p class="note">18 组合周 / 月 / 季 / 年收益与 2018 年以来年化（基准：集思录转债等权 + 中证转债）+ 最新截面入选券</p></div><span class="freq-tag">周度<small>每周一</small></span><span class="filetag" id="jc-weekly-tag"></span><span class="filetag" id="jc-snap-tag"></span></div>
+      <div class="card-head"><div><h3>基础策略周报</h3><p class="note">17 个策略和 2 个基准的周 / 月 / 季 / 年收益与 2018 年以来年化（基准：集思录转债等权 + 中证转债）+ 最新截面入选券</p></div><span class="freq-tag">周度<small>收周后</small></span><span class="filetag" id="jc-weekly-tag"></span><span class="filetag" id="jc-snap-tag"></span></div>
       <div class="card-body" id="jc-weekly-box"></div>
     </section>
     <section class="card" id="jc-bt">
@@ -421,7 +421,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 
 </main>
 <div id="tip"></div>
-<script src="data.js?v=20261127202611291051"></script>
+<script src="data.js?v=20261127202611291054"></script>
 <script>
 /* 数据块已拆到同目录 data.js（var D 挂 window），本 script 直接用 D */
 const M={red:'#d12920',navy:'#315b7d',orange:'#e97132',gold:'#c9821b',blue:'#5592dc',green:'#2f7d6d'};
@@ -1015,7 +1015,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
   document.getElementById('waifa-tag').textContent=w.name||'未找到';
   const box=document.getElementById('waifa-box');
   const load=(file,key)=>new Promise((ok,fail)=>{
-    const script=document.createElement('script');script.src=file+'?v=20261127202611291051';
+    const script=document.createElement('script');script.src=file+'?v=20261127202611291054';
     script.onload=()=>ok(window[key]);script.onerror=fail;document.body.append(script);
   });
   function platform(name,data){
@@ -1395,6 +1395,7 @@ function renderSpBody(){
     b.innerHTML=ccbStaleWarn();const tip=document.createElement('div');tip.id='quality-notices';b.append(tip);showNotices(tip);
   }});
   if(!panels.length){el.innerHTML='<div class="miss">未找到策略周报</div>';return;}
+  if(weekly.warnings?.length)cardNote(el,weekly.warnings.join(' '));
   cardTabs(el,panels);
 })();
 (function(){
@@ -1509,7 +1510,7 @@ function _mktSegSheets(){
     return (t&&t.rows&&t.rows.length)?{name:name,render:function(b){
       const dateKey={'北向十大成交股':'北向十大','龙虎榜净买TOP8':'龙虎榜'}[name];
       const sourceDate=hs['来源日期']?.[dateKey];
-      const tag=document.createElement('small');tag.textContent=sourceDate?'来源交易日 '+sourceDate:'快照采集 '+stamp+'（来源未单列交易日）';b.append(tag);cardTable(b,t,name);}}:null;
+      const tag=document.createElement('small');tag.textContent=sourceDate?'来源交易日 '+sourceDate:'快照采集 '+stamp+'（来源未单列交易日）';cardTable(b,t,name);b.prepend(tag);}}:null;
   }
   function addCard(title,note,panels){
     panels=(panels||[]).filter(Boolean);
