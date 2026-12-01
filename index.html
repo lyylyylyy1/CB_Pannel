@@ -341,7 +341,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
       <div class="card-head"><div><h3>行情图表</h3></div><span class="freq-tag">日度<small>每个交易日</small></span><span class="filetag" id="charts-tag"></span></div>
       <div class="card-body" id="charts-box"></div>
       <details class="card-body"><summary>按指标选择图表</summary><a class="gallery-link" href="valuation-charts.html">查看完整图集 ↗</a>
-        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261130202612011331" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
+        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261130202612011454" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
     </section>
     <!-- 修正溢价率明细已并入上方「多维市场数据」卡：页签拼在外发 + 分域之后 -->
     <section class="card" id="daily-yh">
@@ -422,7 +422,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 
 </main>
 <div id="tip"></div>
-<script src="data.js?v=20261130202612011331"></script>
+<script src="data.js?v=20261130202612011454"></script>
 <script>
 /* 数据块已拆到同目录 data.js（var D 挂 window），本 script 直接用 D */
 const M={red:'#d12920',navy:'#315b7d',orange:'#e97132',gold:'#c9821b',blue:'#5592dc',green:'#2f7d6d'};
@@ -506,7 +506,8 @@ function lineChart(el,series,opts={}){
   if(opts.yMax!=null)fy1=Math.max(fy1,opts.yMax);
   if(opts.yPad==='zero'){fy0=Math.min(fy0,0);fy1=Math.max(fy1,0);}
   const pad=(fy1-fy0)*0.06||1;fy0-=pad;fy1+=pad;
-  const fx0=Math.min(...xs),fx1=Math.max(...xs);
+const tx=opts.samples?series[0].pts.map(p=>p[0]):xs;
+  const fx0=Math.min(...tx),fx1=Math.max(...tx);
   // 原页面静态：保持全量视图，图内无任何缩放/平移交互；单击图→新标签页查看可交互完整大图
   const view={x0:fx0,x1:fx1,y0:fy0,y1:fy1};
 
@@ -565,7 +566,7 @@ function lineChart(el,series,opts={}){
       const mx=(e.clientX-r.left)/r.width*W;
       const t=x0+(mx-P.l)/iw*(x1-x0);
       let best=null,bd=1e18;
-      series[0].pts.forEach(p=>{if(p[1]==null)return;const dd=Math.abs(p[0]-t);if(dd<bd){bd=dd;best=p[0];}});
+      series[0].pts.forEach(p=>{if(p[1]==null&&!opts.samples)return;const dd=Math.abs(p[0]-t);if(dd<bd){bd=dd;best=p[0];}});
       if(best==null||mx<P.l||mx>W-P.r){cx.setAttribute('opacity',0);tip.style.display='none';return;}
       cx.setAttribute('x1',X(best));cx.setAttribute('x2',X(best));cx.setAttribute('opacity',.5);
       let html=`<b>${dstrF(best)}</b>`;
@@ -1018,7 +1019,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
   document.getElementById('waifa-tag').textContent=w.name||'未找到';
   const box=document.getElementById('waifa-box');
   const load=(file,key)=>new Promise((ok,fail)=>{
-    const script=document.createElement('script');script.src=file+'?v=20261130202612011331';
+    const script=document.createElement('script');script.src=file+'?v=20261130202612011454';
     script.onload=()=>ok(window[key]);script.onerror=fail;document.body.append(script);
   });
   function platform(name,data){

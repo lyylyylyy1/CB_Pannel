@@ -76,7 +76,8 @@ function renderInteractive(d){
   if(opts.yMax!=null)fy1=Math.max(fy1,opts.yMax);
   if(opts.yPad==='zero'){fy0=Math.min(fy0,0);fy1=Math.max(fy1,0);}
   const pad=(fy1-fy0)*0.06||1;fy0-=pad;fy1+=pad;
-  const fx0=Math.min(...xs),fx1=Math.max(...xs);
+  const tx=opts.samples?series[0].pts.map(p=>p[0]):xs;
+  const fx0=Math.min(...tx),fx1=Math.max(...tx);
   const mxx=Math.max((fx1-fx0)*2e-6,(fx1-fx0)/Math.max(all.length,2));
   let view={x0:fx0,x1:fx1,y0:fy0,y1:fy1};
   const minvis=()=>{return view.x0;};
@@ -171,7 +172,7 @@ function renderInteractive(d){
       const t=view.x0+(mx-P.l)/iw*(view.x1-view.x0);
       if(mx<P.l||mx>L.W-P.r||my<P.t||my>L.H-P.b){cx.setAttribute('opacity',0);cy.setAttribute('opacity',0);tipBox.style.display='none';return;}
       let best=null,bd=1e18;
-      series[0].pts.forEach(p=>{if(p[1]==null)return;const dd=Math.abs(p[0]-t);if(dd<bd){bd=dd;best=p[0];}});
+      series[0].pts.forEach(p=>{if(p[1]==null&&!opts.samples)return;const dd=Math.abs(p[0]-t);if(dd<bd){bd=dd;best=p[0];}});
       if(best==null)return;
       const bx=P.l+(best-view.x0)/(view.x1-view.x0||1)*iw;
       cx.setAttribute('x1',bx);cx.setAttribute('x2',bx);cx.setAttribute('opacity',.55);
@@ -181,6 +182,8 @@ function renderInteractive(d){
         if(v==null)return;
         html+=`<div class="srow"><i style="background:${s.color};opacity:${s.bar?0.55:1}"></i><span style="color:#aeb6c0">${s.name}</span><span class="v">${opts.yPct?fmt(v*100,1)+'%':fmt(v)}</span></div>`;});
       if(opts.hair){const hm=new Map(opts.hair[0].pts);html+=`<div class="srow"><i style="background:rgba(209,41,32,.4)"></i><span style="color:#aeb6c0">信号</span><span class="v">${hm.get(best)?'满仓':'空仓'}</span></div>`;}
+      const sample=opts.samples?.[new Date(best).toISOString().slice(0,10)];
+      if(sample)html+='<div>已进入 '+sample[0]+' 只，尚未进入 '+sample[1]+' 只</div>'+sample.slice(3).map(text=>'<div>'+text+'</div>').join('');
       tipBox.innerHTML=html;tipBox.style.display='block';
       let tx=e.clientX+16,ty=e.clientY+16;
       if(tx+tipBox.offsetWidth>innerWidth)tx=e.clientX-tipBox.offsetWidth-16;
