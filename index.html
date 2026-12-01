@@ -127,6 +127,7 @@ th,td{border-bottom:1px solid var(--border);padding:6px 10px;text-align:right;wh
 th:first-child,td:first-child{text-align:left}
 th{background:#f7f7f6;color:var(--muted-foreground);font-weight:700}
 .twrap{overflow:auto;max-height:520px}
+  :is(.scroll,.twrap,[style*="overflow"]) thead{position:sticky;top:0;z-index:2;background:#f7f7f6}
 .pager{display:flex;align-items:center;gap:8px;padding:8px 2px 0;font-size:12px;color:var(--muted-foreground)}
 .pager button{border:1px solid var(--border);background:#fff;padding:3px 10px;cursor:pointer;font-size:12px;border-radius:4px}
 .pager button:disabled{opacity:.4;cursor:default}
@@ -290,7 +291,6 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 #quality-notices[hidden]{display:none}#quality-notices ul{padding-left:1.4em;margin:4px 0;font-size:12px;line-height:1.6}
 .cell-note{position:fixed;z-index:9999;box-sizing:border-box;width:max-content;max-width:min(350px,92vw);padding:8px 11px;font:12px/1.55 system-ui;color:#304553;background:#fff;border:1px solid #c9d5db;border-radius:7px;box-shadow:0 3px 16px #18334224;pointer-events:none;overflow-wrap:anywhere;white-space:pre-line}
 .market-chart-card{min-width:0;padding:12px;border:1px solid #c6cfd7;border-radius:6px;background:#fff}.market-chart-card h4{margin:0 0 4px}.gallery-link{display:inline-block;font-size:12px;color:var(--navy);text-decoration:none;border:1px solid var(--border);border-radius:5px;padding:4px 10px}
-:is(.scroll,.twrap,[style*="overflow"]) thead{position:sticky;top:0;z-index:2;background:#f7f7f6}
 </style>
 </head>
 <body>
@@ -341,7 +341,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
       <div class="card-head"><div><h3>行情图表</h3></div><span class="freq-tag">日度<small>每个交易日</small></span><span class="filetag" id="charts-tag"></span></div>
       <div class="card-body" id="charts-box"></div>
       <details class="card-body"><summary>按指标选择图表</summary><a class="gallery-link" href="valuation-charts.html">查看完整图集 ↗</a>
-        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261130202611302139" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
+        <iframe title="估值数据库图表" src="valuation-charts.html?v=20261130202612011126" loading="lazy" style="width:100%;height:570px;border:0;display:block"></iframe></details>
     </section>
     <!-- 修正溢价率明细已并入上方「多维市场数据」卡：页签拼在外发 + 分域之后 -->
     <section class="card" id="daily-yh">
@@ -422,7 +422,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 
 </main>
 <div id="tip"></div>
-<script src="data.js?v=20261130202611302139"></script>
+<script src="data.js?v=20261130202612011126"></script>
 <script>
 /* 数据块已拆到同目录 data.js（var D 挂 window），本 script 直接用 D */
 const M={red:'#d12920',navy:'#315b7d',orange:'#e97132',gold:'#c9821b',blue:'#5592dc',green:'#2f7d6d'};
@@ -571,6 +571,8 @@ function lineChart(el,series,opts={}){
       let html=`<b>${dstrF(best)}</b>`;
       series.forEach(s=>{const m=new Map(s.pts);const v=m.get(best);
         html+=`<br><i style="display:inline-block;width:8px;height:8px;background:${s.color};margin-right:4px;border-radius:2px;opacity:${s.bar?0.55:1}"></i>${s.name}: <b>${v==null?'—':(opts.yPct?fmt(v*100,1)+'%':fmt(v))}</b>`;});
+      const sample=opts.samples?.[new Date(best).toISOString().slice(0,10)];
+      if(sample)html+='<br>样本：已进入 '+sample[0]+' 只，尚未进入 '+sample[1]+' 只；起始日未知 '+sample[2]+' 只';
       if(opts.hair){const m=new Map(opts.hair[0].pts);html+=`<br>信号: <b>${m.get(best)?'满仓':'空仓'}</b>`;}
       tip.innerHTML=html;tip.style.display='block';
       tip.style.left=Math.min(e.clientX+14,innerWidth-200)+'px';tip.style.top=(e.clientY+12)+'px';
@@ -1016,7 +1018,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
   document.getElementById('waifa-tag').textContent=w.name||'未找到';
   const box=document.getElementById('waifa-box');
   const load=(file,key)=>new Promise((ok,fail)=>{
-    const script=document.createElement('script');script.src=file+'?v=20261130202611302139';
+    const script=document.createElement('script');script.src=file+'?v=20261130202612011126';
     script.onload=()=>ok(window[key]);script.onerror=fail;document.body.append(script);
   });
   function platform(name,data){
@@ -1057,7 +1059,7 @@ function _lazyLoad(boxId,extFile,varName,onData){
       const host=document.createElement('div');host.className='chart-host';host.style.height='245px';card.append(host);
       const series=c.series.map((s,k)=>({name:s.name+(c.series.some(v=>v.bar)?(s.bar?' · 右轴':' · 左轴'):''),bar:!!s.bar,color:PALETTE[k%6],pts:c.dates.map((d,j)=>[Date.parse(d),s.values[j]])}));
       heading.append(chartDlBtn({series},title));
-      lineChart(host,series,{area:false});
+      lineChart(host,series,{area:false,samples:c.samples});
     });
     document.getElementById('charts-tag').textContent='各图截止日见图题下方';
   }
