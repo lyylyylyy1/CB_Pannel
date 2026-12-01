@@ -1767,7 +1767,7 @@ window.renderNav();
   ];
   const STAT_ALL=[...STAT_X,...STAT_S];
   function cdoStat(id,init){
-    const _id=id.replace(/^st_clauseStats[XY]_/,'');
+    const _id=document.getElementById(id+'_tb').dataset.statKey;
     const cfg=STAT_ALL.find(c=>c.file===_id); if(!cfg)return;
     const rows=CD[cfg.file]||[];
     const q=(document.getElementById(id+'_q').value||'').toLowerCase().trim();
@@ -1803,7 +1803,7 @@ window.renderNav();
             </div>
             <div class="scroll"><table>
               <thead><tr>${cfg.headers.map(h=>`<th>${escS(h)}</th>`).join('')}</tr></thead>
-              <tbody id="${id}_tb"></tbody>
+              <tbody id="${id}_tb" data-stat-key="${cfg.file}"></tbody>
             </table></div>
           </div>
         </section>`);
