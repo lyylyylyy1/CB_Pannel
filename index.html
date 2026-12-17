@@ -385,29 +385,26 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
 <button class="g-tab" data-group="put">回售 · 兑付压力</button>
     </div>
     <div class="group-pane" id="clause_put" style="display:none">
-<div class="g-head"><span class="no">03</span><h3>回售 · 兑付压力</h3></div>
-<p class="g-sub-note" data-put="dates"></p><div class="kpi-strip" data-put="cards"></div>
-<div class="g-sub">回售公告与申报结果</div><div data-put="notices"></div>
-<div class="g-sub">破面且现金覆盖不足</div><div data-put="exposure"></div>
-<div class="g-sub">收盘价与现金覆盖</div><div data-put="plot" style="height:240px;position:relative"></div><p class="g-sub-note">横轴为转债收盘价，纵轴为现金覆盖倍数（对数刻度）。虚线为100元和1倍，点的大小随转债余额变化。点按或悬停查看个券。</p><div class="g-sub">个券跟踪</div>
-<div class="put-controls"><label>筛选 <select><option value="all">全部当日可交易券</option><option value="weak">财务红橙档</option><option value="low">破面且现金覆盖不足</option><option value="future">下一年进入普通回售窗口</option><option value="rank">可评分券 · 按分数排序</option></select></label><label>查找 <input type="search" placeholder="转债名称或代码"></label><small data-put="count"></small><button type="button" data-put="csv">下载当前明细</button></div>
-<div data-put="table"></div>
-<details><summary>历史评分 · 2026-12-03 前二十</summary><div data-put="history"></div></details>
-<details><summary>计算口径与缺数处理</summary><p>可交易券名单、收盘价、转股价值及余额取同日外发个券明细。破面为收盘价低于100元，资金覆盖不足为现金类资产÷当日转债余额低于1倍。两项都满足才进入交集。余额是潜在敞口，实际申报张数以结果公告为准。公告回售价为每张含息价，价差按公告回售价减当日转债收盘价计算。</p>
+<div class="g-head"><span class="no">03</span><h3>回售 · 兑付压力</h3><span class="en">PUT OPTIONS</span></div>
+<p class="part-intro" data-put="dates"></p>
+<div class="kpi-strip" data-put="cards"></div>
+<div class="g-sub">核心跟踪</div><div class="cards">
+<section class="card"><div class="card-head"><div><h3>回售公告与申报结果</h3><p class="note">申报区间与实际申报张数取自公告，点击日期可查看原文。</p></div></div>
+<div class="card-body"><div data-put="notices"></div></div></section><section class="card"><div class="card-head"><div><h3>破面且现金覆盖不足</h3><p class="note">收盘价低于100元，且现金类资产低于当日转债余额。</p></div></div>
+<div class="card-body"><div data-put="exposure"></div></div></section><section class="card"><div class="card-head"><div><h3>收盘价与现金覆盖</h3><p class="note">虚线对应100元和1倍。纵轴采用对数刻度，圆点大小随转债余额变化。</p></div></div>
+<div class="card-body"><div data-put="plot" style="height:240px;position:relative"></div></div></section><section class="card"><div class="card-head"><div><h3>个券跟踪</h3><p class="note">当前评分仅覆盖当期状态可判定且财务资料齐备的券。附加风险分沿用历史标签。</p></div></div>
+<div class="card-body"><div class="searchbar put-search"><label>筛选 <select><option value="all">全部当日可交易券</option><option value="weak">财务红橙档</option><option value="low">破面且现金覆盖不足</option><option value="future">下一年进入普通回售窗口</option><option value="rank">可评分券 · 按分数排序</option></select></label><input aria-label="按名称或代码查找" type="search" placeholder="转债名称或代码"><small class="hits" data-put="count"></small><span class="pager"><button class="pg-dl" type="button" data-put="csv">下载当前明细</button></span></div><div data-put="table"></div></div></section><details class="card"><summary class="card-head"><h3>历史评分 · 2026-12-03 前二十</h3></summary><div class="card-body"><div data-put="history"></div></div></details><details class="card"><summary class="card-head"><h3>计算口径与缺数处理</h3></summary><div class="card-body"><p>可交易券名单、收盘价、转股价值及余额取同日外发个券明细。破面为收盘价低于100元，资金覆盖不足为现金类资产÷当日转债余额低于1倍。两项都满足才进入交集。余额是潜在敞口，实际申报张数以结果公告为准。公告回售价为每张含息价，价差按公告回售价减当日转债收盘价计算。</p>
 <p>现金类资产取货币资金与交易性金融资产，未扣除受限资金。经营现金流以2026年前三季累计值乘4/3估算全年。动态覆盖为现金类资产加年化估算经营现金流后除以当日余额。现金覆盖低于0.35倍、低于0.7倍且经营现金流或净利润为负、或资产负债率至少100%，列红档；其余现金覆盖低于1倍或动态覆盖低于1.5倍列橙档；其余动态覆盖低于2.5倍列黄档；剩余列绿档。缺资料留空。</p>
 <p>评分四项依次为触发（30）、价格（25）、财务（30）、附加风险（15）。已公告开放申报取30分，尚未进入普通窗口取2分；历史快照保留当时规则，进度≥80%取26分，≥50%取18分。低价低评级优先于普通观察。价格分档为≤80、90、100、105元及以上五档，分别为25、21、16、8、2分；红橙黄绿档分别为30、22、12、4分。ST加7分，质押≥20%和融资挤兑各加4分，评级下调及破净各加2分，上限15分。附加风险沿用底稿日期。评分用于排序，不能换算为违约概率。</p>
-<p>普通回售窗口与附加回售分别观察。公告卡按已识别、能核实申报区间或结果的公告统计；同券同一申报期提示只计一次。旧计数仅供追溯。当期进度未核实、近期申报已结束、或财务不足的券均不计算当前分数。下一年度名单按回售起算日期筛选。</p></details>
-</div>
+<p>普通回售窗口与附加回售分别观察。公告卡按已识别、能核实申报区间或结果的公告统计；同券同一申报期提示只计一次。旧计数仅供追溯。当期进度未核实、近期申报已结束、或财务不足的券均不计算当前分数。下一年度名单按回售起算日期筛选。</p></div></details></div></div>
 <style>
-#clause_put .put-scroll{max-height:360px;overflow:auto;border:1px solid #d9e0e8;border-radius:5px;margin:8px 0 20px}
-#clause_put table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
-#clause_put th,#clause_put td{padding:7px 10px;white-space:nowrap;text-align:right;border-bottom:1px solid #e5e9ed}
-#clause_put th:first-child,#clause_put td:first-child{text-align:left}
-#clause_put th{position:sticky;top:0;background:#edf1f5;z-index:1;color:#344456}
-#clause_put .put-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
-#clause_put input,#clause_put select,#clause_put button{font:inherit;border:1px solid #cad1da;border-radius:4px;background:white;color:inherit;padding:5px 8px}
-#clause_put summary{cursor:pointer;font-weight:600;padding:9px 0}
-#clause_put .put-bar{height:7px;display:inline-block;background:#a3393d;margin-right:8px;border-radius:2px}
+#clause_put .g-head + .part-intro{margin:8px 0 14px}
+#clause_put .put-search{flex-wrap:wrap}
+#clause_put .put-search select{font:inherit;color:var(--navy);border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--card)}
+#clause_put summary{cursor:pointer}
+#clause_put summary h3::before{content:"▸ ";color:var(--primary)}
+#clause_put details[open]>summary h3::before{content:"▾ "}
+#clause_put .put-bar{height:7px;display:inline-block;background:var(--primary);margin-right:8px;border-radius:2px}
 </style>
 <script>
 (function(){
@@ -415,10 +412,10 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
  const node=k=>root.querySelector('[data-put="'+k+'"]');
  const esc=s=>String(s??'—').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
  const f=(n,d=2)=>n==null?'—':Number(n).toFixed(d);
- const table=(heads,rows)=>'<div class="put-scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td class="'+(i===0?'td-name':heads[i]==='代码'?'td-code':'')+'">'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const weak=r=>['红','橙'].includes(r.grade), low=data.rows.filter(r=>r.low).sort((a,b)=>a.px-b.px);
  const sum=p=>p.reduce((a,b)=>a+b,0);
- node('dates').textContent='行情与余额 '+data.day+' · 财务取2026年三季报 · 条款计数与附加风险底稿 '+data.ref+' · 公告检索截至 '+(data.checked||'待核')+(data.warning?' ※ '+data.warning:'');
+ node('dates').innerHTML='<b>每个交易日更新</b>　行情与余额 '+esc(data.day)+'，回售公告检索截至 '+esc(data.checked||'待核')+esc(data.warning?' ※ '+data.warning:'')+'。<br><b>历史数据</b>　连续触发天数及 ST、质押等附加风险标签截至 '+esc(data.ref)+'，尚未接入逐日更新。财务取 2026 年三季报，现金覆盖倍数随当日转债余额重算。';
  node('cards').innerHTML=[['可交易券',data.rows.length,'财务可比 '+data.rows.filter(r=>r.grade).length+' 只'],['财务红橙档',data.rows.filter(weak).length,'按现金与经营现金流分档'],['破面且现金覆盖不足',low.length,'余额 '+f(sum(low.map(r=>r.bal)))+' 亿元'],['已识别申报中',new Set(data.events.filter(a=>a.state==='申报中').map(a=>a.code)).size,'按公告起止日']].map(([k,v,s])=>'<div class="kpi"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>').join('');
  const events=data.events.filter(a=>a.date>=new Date(Date.parse(data.day)-45*86400000).toISOString().slice(0,10));
  node('notices').innerHTML=table(['转债','条款类型','最新阶段','申报区间','公告回售价（元）','实际申报（张）','公告日期'],events.map(a=>[esc(a.name),esc(a.kind),esc(a.state),esc(a.start&&a.end?a.start+' 至 '+a.end:null),f(a.price,3),esc(a.qty),'<a target="_blank" rel="noopener" href="'+esc(a.url)+'">'+esc(a.date)+'</a>']));
@@ -444,7 +441,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
  new ResizeObserver(paint).observe(plot);
  function identify(e){const rect=canvas.getBoundingClientRect();let best=12,hit=null;for(const p of points){const dd=Math.hypot(e.clientX-rect.left-p.x,e.clientY-rect.top-p.y);if(dd<best){best=dd;hit=p.r}}hint.textContent=hit?hit.name+' · '+f(hit.px,3)+'元 · '+f(hit.cov)+'倍':''}
  canvas.onpointermove=canvas.onclick=identify;canvas.onpointerleave=()=>hint.textContent='';
- const heads=['转债','代码','收盘价（元）','余额（亿元）','现金覆盖（倍）','动态覆盖（倍）','财务档','普通回售起始日','近期公告','回售价减现价（元）','历史进度（12/03）','当前评分'];
+ const heads=['转债','代码','收盘价（元）','余额（亿元）','现金覆盖（倍）','动态覆盖（倍）','财务档','普通回售起始日','近期公告','回售价减现价（元）','连续触发天数（'+data.ref+'）','当前评分'];
  const cells=r=>[r.name,r.code,f(r.px,3),f(r.bal),f(r.cov),f(r.dyn),r.grade,r.start||null,r.event||null,r.event==='申报中'&&r.price!=null&&r.px!=null?f(r.price-r.px,3):null,r.progress,r.parts?sum(r.parts):null];
  const select=root.querySelector('select'),input=root.querySelector('input');let shown=[];
  function draw(){
@@ -458,6 +455,7 @@ input[type=number],input[type=text],input[type=search]{max-width:100%}
  node('history').innerHTML=table(['转债','代码','当时进度','触发分','价格分','财务分','附加分','合计'],data.refs.map(r=>[r.name,r.code,r.days,...r.parts,r.total].map(esc)));
 })();
 </script>
+
 
 <div class="group-pane" id="clause_xiu">
       <div class="g-head"><span class="no">01</span><h3>下修 · 转股价修正</h3><span class="en">PRICE ADJUSTMENT</span></div>
